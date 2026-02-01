@@ -1,2 +1,7 @@
 # Building-a-camera-app
 The AVCam sample shows you how to build a basic camera app for iOS. It demonstrates how to use AVFoundation to access device cameras and microphones, configure a capture session, capture photos and videos, and much more. It also shows how to use the PhotoKit framework to save your captured media to the Photos library.
+The sample uses SwiftUI and the features of Swift concurrency to build a responsive camera app. The following diagram describes the app’s design:
+A diagram that describes the relationships between app objects. When the app starts, it creates an instance of CameraModel. The camera model creates instances of the CaptureService and MediaLibrary types, which it uses to perform its essential functions. Finally, the app creates an instance of CameraView, which provides the main user interface, and passes it a reference to the CameraModel object.
+The key type the app defines is CaptureService, an actor that manages the interactions with the AVFoundation capture APIs. This object configures the capture pipeline and manages its life cycle, and defines an asynchronous interface to capture photos and videos. It delegates the handling of those operations to the app’s PhotoCapture and MovieCapture objects, respectively.
+Note:
+Configuring and starting a capture session are blocking operations that can take time to complete. To keep the user interface responsive, the app defines CaptureService as an actor type to ensure that AVFoundation capture API calls don’t occur on the main thread.
